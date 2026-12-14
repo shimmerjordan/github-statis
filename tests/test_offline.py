@@ -151,6 +151,54 @@ class HelperTests(unittest.TestCase):
         self.assertIn("repos/[redacted]", cleaned)
 
 
+class LazyLoadTests(unittest.TestCase):
+    """
+    The generators read the shared Stats object concurrently. A property that
+    is first awaited while another load is in flight must wait for complete
+    data instead of returning the half-initialized placeholders.
+    """
+
+    def test_concurrent_properties_see_complete_data(self):
+        from github_stats import Stats
+
+        async def fake_query(query):
+            await asyncio.sleep(0.01)  # let the other coroutines interleave
+            if "contributionYears" in query:
+                return {"data": {"viewer": {"contributionsCollection": {
+                    "contributionYears": [2026]}}}}
+            if "repositories(" in query:
+                return {"data": {"viewer": {
+                    "name": "Test User",
+                    "repositories": {"pageInfo": {"hasNextPage": False},
+                                     "nodes": [{
+                        "nameWithOwner": "a/b",
+                        "stargazers": {"totalCount": 3},
+                        "forkCount": 1,
+                        "languages": {"edges": [{
+                            "size": 100,
+                            "node": {"name": "Python", "color": None}}]},
+                     }]},
+                    "repositoriesContributedTo": {
+                        "pageInfo": {"hasNextPage": False}, "nodes": []},
+                }}}
+            return {"data": {"viewer": {"year2026": {
+                "contributionCalendar": {"weeks": []}}}}}
+
+        async def run():
+            s = Stats("test", "token", session=None)
+            s.queries.query = fake_query
+            return await asyncio.gather(s.languages, s.stargazers, s.repos,
+                                        s.streaks, s.heatmap())
+
+        langs, stars, repos, streaks, grid = asyncio.run(run())
+        self.assertEqual(list(langs), ["Python"])
+        self.assertEqual(langs["Python"]["prop"], 100.0)
+        self.assertEqual(stars, 3)
+        self.assertEqual(repos, {"a/b"})
+        self.assertEqual(streaks, (0, 0))
+        self.assertEqual(len(grid), 7)
+
+
 class GeneratorTests(unittest.TestCase):
 
     def setUp(self):

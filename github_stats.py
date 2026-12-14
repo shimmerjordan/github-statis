@@ -389,6 +389,13 @@ class Stats(object):
         self._views = None
         self._days = None
         self._streaks = None
+        # The generators run concurrently and share this object, so each lazy
+        # load must happen exactly once; the locks make late callers wait for
+        # the in-flight load instead of reading half-initialized attributes.
+        self._stats_loaded = False
+        self._stats_lock = asyncio.Lock()
+        self._calendar_loaded = False
+        self._calendar_lock = asyncio.Lock()
 
     async def to_str(self) -> str:
         """
@@ -449,6 +456,13 @@ Languages:
         """
         Get lots of summary statistics using one big query. Sets many attributes
         """
+        async with self._stats_lock:
+            if self._stats_loaded:
+                return
+            await self._load_stats()
+            self._stats_loaded = True
+
+    async def _load_stats(self) -> None:
         self._stargazers = 0
         self._forks = 0
         self._languages = dict()
@@ -496,7 +510,9 @@ Languages:
 
                 for lang in repo.get("languages", {}).get("edges", []):
                     name = lang.get("node", {}).get("name", "Other")
-                    languages = await self.languages
+                    # Use the attribute directly: the property would try to
+                    # re-enter the lock held by get_stats().
+                    languages = self._languages
                     if matches_any(name, self._exclude_langs):
                         continue
                     if name in languages:
@@ -524,28 +540,24 @@ Languages:
         #       specific filetypes
         langs_total = sum([v.get("size", 0) for v in self._languages.values()])
         for k, v in self._languages.items():
-            v["prop"] = 100 * (v.get("size", 0) / langs_total)
+            v["prop"] = 100 * (v.get("size", 0) / langs_total) if langs_total else 0
 
     @property
     async def name(self) -> str:
         """
         :return: GitHub user's name (e.g., Jacob Strieb)
         """
-        if self._name is not None:
-            return self._name
-        await self.get_stats()
-        assert(self._name is not None)
-        return self._name
+        if not self._stats_loaded:
+            await self.get_stats()
+        return self._name if self._name else self.username
 
     @property
     async def stargazers(self) -> int:
         """
         :return: total number of stargazers on user's repos
         """
-        if self._stargazers is not None:
-            return self._stargazers
-        await self.get_stats()
-        assert(self._stargazers is not None)
+        if not self._stats_loaded:
+            await self.get_stats()
         return self._stargazers
 
     @property
@@ -553,10 +565,8 @@ Languages:
         """
         :return: total number of forks on user's repos
         """
-        if self._forks is not None:
-            return self._forks
-        await self.get_stats()
-        assert(self._forks is not None)
+        if not self._stats_loaded:
+            await self.get_stats()
         return self._forks
 
     @property
@@ -564,10 +574,8 @@ Languages:
         """
         :return: summary of languages used by the user
         """
-        if self._languages is not None:
-            return self._languages
-        await self.get_stats()
-        assert(self._languages is not None)
+        if not self._stats_loaded:
+            await self.get_stats()
         return self._languages
 
     @property
@@ -575,9 +583,8 @@ Languages:
         """
         :return: summary of languages used by the user, with proportional usage
         """
-        if self._languages is None:
+        if not self._stats_loaded:
             await self.get_stats()
-            assert(self._languages is not None)
 
         return {k: v.get("prop", 0) for (k, v) in self._languages.items()}
 
@@ -586,10 +593,8 @@ Languages:
         """
         :return: list of names of user's repos
         """
-        if self._repos is not None:
-            return self._repos
-        await self.get_stats()
-        assert(self._repos is not None)
+        if not self._stats_loaded:
+            await self.get_stats()
         return self._repos
 
     async def _load_calendar(self) -> None:
@@ -598,25 +603,30 @@ Languages:
         contributed, and cache the per-day contribution counts. The calendar is
         shared by the total contribution count, the streaks, and the heatmap.
         """
-        if self._days is not None:
-            return
-        self._days = dict()
-        years = (await self.queries.query(Queries.contrib_years())) \
-            .get("data", {}) \
-            .get("viewer", {}) \
-            .get("contributionsCollection", {}) \
-            .get("contributionYears", [])
-        if not years:
-            return
-        by_year = (await self.queries.query(Queries.all_contribs(years))) \
-            .get("data", {}) \
-            .get("viewer", {})
-        for year in by_year.values():
-            for week in year \
-                    .get("contributionCalendar", {}) \
-                    .get("weeks", []):
-                for day in week.get("contributionDays", []):
-                    self._days[day.get("date")] = day.get("contributionCount", 0)
+        async with self._calendar_lock:
+            if self._calendar_loaded:
+                return
+            days = dict()
+            years = (await self.queries.query(Queries.contrib_years())) \
+                .get("data", {}) \
+                .get("viewer", {}) \
+                .get("contributionsCollection", {}) \
+                .get("contributionYears", [])
+            if years:
+                by_year = (await self.queries.query(Queries.all_contribs(years))) \
+                    .get("data", {}) \
+                    .get("viewer", {})
+                for year in by_year.values():
+                    for week in year \
+                            .get("contributionCalendar", {}) \
+                            .get("weeks", []):
+                        for day in week.get("contributionDays", []):
+                            days[day.get("date")] = \
+                                day.get("contributionCount", 0)
+            # Publish only a complete calendar, so concurrent readers never see
+            # a partially filled one.
+            self._days = days
+            self._calendar_loaded = True
 
     @property
     async def total_contributions(self) -> int:
