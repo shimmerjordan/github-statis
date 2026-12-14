@@ -1,0 +1,290 @@
+<svg width="360" height="240" xmlns="http://www.w3.org/2000/svg">
+<style>
+svg {
+  --bg: #ffffff;
+  --border: #d0d7de;
+  --text: #1f2328;
+  --muted: #656d76;
+  --heat0: #ebedf0;
+  --heat1: #9be9a8;
+  --heat2: #40c463;
+  --heat3: #30a14e;
+  --heat4: #216e39;
+  font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji;
+  font-size: 14px;
+  line-height: 21px;
+}
+
+/* Automatically follow GitHub's light or dark theme */
+@media (prefers-color-scheme: dark) {
+  svg {
+    --bg: #0d1117;
+    --border: #30363d;
+    --text: #e6edf3;
+    --muted: #8d96a0;
+    --heat0: #161b22;
+    --heat1: #0e4429;
+    --heat2: #006d32;
+    --heat3: #26a641;
+    --heat4: #39d353;
+  }
+}
+
+#background {
+  fill: var(--bg);
+  stroke: var(--border);
+  stroke-width: 1px;
+}
+
+.title {
+  font-size: 16px;
+  font-weight: 600;
+  fill: var(--text);
+}
+
+.label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  fill: var(--muted);
+}
+
+.value {
+  font-size: 18px;
+  font-weight: 600;
+  fill: var(--text);
+}
+
+.caption {
+  font-size: 11px;
+  fill: var(--muted);
+}
+
+.cell.l0 { fill: var(--heat0); }
+.cell.l1 { fill: var(--heat1); }
+.cell.l2 { fill: var(--heat2); }
+.cell.l3 { fill: var(--heat3); }
+.cell.l4 { fill: var(--heat4); }
+
+.value, .cell {
+  animation-duration: 0.6s;
+  animation-name: fadeIn;
+  animation-fill-mode: forwards;
+  opacity: 0;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+</style>
+<rect id="background" x="0.5" y="0.5" width="359" height="239" rx="6" ry="6" />
+<text x="16" y="30" class="title">Contribution Activity</text>
+
+<text x="16" y="56" class="label">TOTAL CONTRIBUTIONS</text>
+<text x="16" y="78" class="value">3,412</text>
+
+<text x="184" y="56" class="label">CURRENT STREAK</text>
+<text x="184" y="78" class="value">1 day</text>
+
+<text x="16" y="104" class="label">LONGEST STREAK</text>
+<text x="16" y="126" class="value">1,183 days</text>
+
+<text x="184" y="104" class="label">CONTRIBUTIONS THIS YEAR</text>
+<text x="184" y="126" class="value">669</text>
+
+<g transform="translate(16, 142)">
+<rect class="cell l1" x="0" y="0" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="11" y="0" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="22" y="0" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="33" y="0" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="44" y="0" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="55" y="0" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="66" y="0" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="77" y="0" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="88" y="0" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="99" y="0" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="110" y="0" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="121" y="0" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="132" y="0" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="143" y="0" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="154" y="0" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="165" y="0" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="176" y="0" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="187" y="0" width="8" height="8" rx="2"/>
+<rect class="cell l0" x="198" y="0" width="8" height="8" rx="2"/>
+<rect class="cell l0" x="209" y="0" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="220" y="0" width="8" height="8" rx="2"/>
+<rect class="cell l0" x="231" y="0" width="8" height="8" rx="2"/>
+<rect class="cell l0" x="242" y="0" width="8" height="8" rx="2"/>
+<rect class="cell l0" x="253" y="0" width="8" height="8" rx="2"/>
+<rect class="cell l0" x="264" y="0" width="8" height="8" rx="2"/>
+<rect class="cell l0" x="275" y="0" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="0" y="11" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="11" y="11" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="22" y="11" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="33" y="11" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="44" y="11" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="55" y="11" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="66" y="11" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="77" y="11" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="88" y="11" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="99" y="11" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="110" y="11" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="121" y="11" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="132" y="11" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="143" y="11" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="154" y="11" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="165" y="11" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="176" y="11" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="187" y="11" width="8" height="8" rx="2"/>
+<rect class="cell l0" x="198" y="11" width="8" height="8" rx="2"/>
+<rect class="cell l0" x="209" y="11" width="8" height="8" rx="2"/>
+<rect class="cell l0" x="220" y="11" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="231" y="11" width="8" height="8" rx="2"/>
+<rect class="cell l0" x="242" y="11" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="253" y="11" width="8" height="8" rx="2"/>
+<rect class="cell l0" x="264" y="11" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="275" y="11" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="0" y="22" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="11" y="22" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="22" y="22" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="33" y="22" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="44" y="22" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="55" y="22" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="66" y="22" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="77" y="22" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="88" y="22" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="99" y="22" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="110" y="22" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="121" y="22" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="132" y="22" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="143" y="22" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="154" y="22" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="165" y="22" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="176" y="22" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="187" y="22" width="8" height="8" rx="2"/>
+<rect class="cell l0" x="198" y="22" width="8" height="8" rx="2"/>
+<rect class="cell l0" x="209" y="22" width="8" height="8" rx="2"/>
+<rect class="cell l0" x="220" y="22" width="8" height="8" rx="2"/>
+<rect class="cell l0" x="231" y="22" width="8" height="8" rx="2"/>
+<rect class="cell l0" x="242" y="22" width="8" height="8" rx="2"/>
+<rect class="cell l0" x="253" y="22" width="8" height="8" rx="2"/>
+<rect class="cell l0" x="264" y="22" width="8" height="8" rx="2"/>
+<rect class="cell l0" x="275" y="22" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="0" y="33" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="11" y="33" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="22" y="33" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="33" y="33" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="44" y="33" width="8" height="8" rx="2"/>
+<rect class="cell l4" x="55" y="33" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="66" y="33" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="77" y="33" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="88" y="33" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="99" y="33" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="110" y="33" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="121" y="33" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="132" y="33" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="143" y="33" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="154" y="33" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="165" y="33" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="176" y="33" width="8" height="8" rx="2"/>
+<rect class="cell l0" x="187" y="33" width="8" height="8" rx="2"/>
+<rect class="cell l0" x="198" y="33" width="8" height="8" rx="2"/>
+<rect class="cell l0" x="209" y="33" width="8" height="8" rx="2"/>
+<rect class="cell l0" x="220" y="33" width="8" height="8" rx="2"/>
+<rect class="cell l0" x="231" y="33" width="8" height="8" rx="2"/>
+<rect class="cell l0" x="242" y="33" width="8" height="8" rx="2"/>
+<rect class="cell l0" x="253" y="33" width="8" height="8" rx="2"/>
+<rect class="cell l0" x="264" y="33" width="8" height="8" rx="2"/>
+<rect class="cell l0" x="275" y="33" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="0" y="44" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="11" y="44" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="22" y="44" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="33" y="44" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="44" y="44" width="8" height="8" rx="2"/>
+<rect class="cell l2" x="55" y="44" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="66" y="44" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="77" y="44" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="88" y="44" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="99" y="44" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="110" y="44" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="121" y="44" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="132" y="44" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="143" y="44" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="154" y="44" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="165" y="44" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="176" y="44" width="8" height="8" rx="2"/>
+<rect class="cell l0" x="187" y="44" width="8" height="8" rx="2"/>
+<rect class="cell l0" x="198" y="44" width="8" height="8" rx="2"/>
+<rect class="cell l0" x="209" y="44" width="8" height="8" rx="2"/>
+<rect class="cell l0" x="220" y="44" width="8" height="8" rx="2"/>
+<rect class="cell l0" x="231" y="44" width="8" height="8" rx="2"/>
+<rect class="cell l0" x="242" y="44" width="8" height="8" rx="2"/>
+<rect class="cell l0" x="253" y="44" width="8" height="8" rx="2"/>
+<rect class="cell l0" x="264" y="44" width="8" height="8" rx="2"/>
+<rect class="cell l0" x="275" y="44" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="0" y="55" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="11" y="55" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="22" y="55" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="33" y="55" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="44" y="55" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="55" y="55" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="66" y="55" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="77" y="55" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="88" y="55" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="99" y="55" width="8" height="8" rx="2"/>
+<rect class="cell l2" x="110" y="55" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="121" y="55" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="132" y="55" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="143" y="55" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="154" y="55" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="165" y="55" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="176" y="55" width="8" height="8" rx="2"/>
+<rect class="cell l0" x="187" y="55" width="8" height="8" rx="2"/>
+<rect class="cell l0" x="198" y="55" width="8" height="8" rx="2"/>
+<rect class="cell l0" x="209" y="55" width="8" height="8" rx="2"/>
+<rect class="cell l0" x="220" y="55" width="8" height="8" rx="2"/>
+<rect class="cell l0" x="231" y="55" width="8" height="8" rx="2"/>
+<rect class="cell l0" x="242" y="55" width="8" height="8" rx="2"/>
+<rect class="cell l0" x="253" y="55" width="8" height="8" rx="2"/>
+<rect class="cell l0" x="264" y="55" width="8" height="8" rx="2"/>
+<rect class="cell l0" x="275" y="55" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="0" y="66" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="11" y="66" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="22" y="66" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="33" y="66" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="44" y="66" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="55" y="66" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="66" y="66" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="77" y="66" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="88" y="66" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="99" y="66" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="110" y="66" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="121" y="66" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="132" y="66" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="143" y="66" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="154" y="66" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="165" y="66" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="176" y="66" width="8" height="8" rx="2"/>
+<rect class="cell l0" x="187" y="66" width="8" height="8" rx="2"/>
+<rect class="cell l0" x="198" y="66" width="8" height="8" rx="2"/>
+<rect class="cell l1" x="209" y="66" width="8" height="8" rx="2"/>
+<rect class="cell l0" x="220" y="66" width="8" height="8" rx="2"/>
+<rect class="cell l0" x="231" y="66" width="8" height="8" rx="2"/>
+<rect class="cell l0" x="242" y="66" width="8" height="8" rx="2"/>
+<rect class="cell l0" x="253" y="66" width="8" height="8" rx="2"/>
+<rect class="cell l0" x="264" y="66" width="8" height="8" rx="2"/>
+<rect class="cell l0" x="275" y="66" width="8" height="8" rx="2"/>
+</g>
+
+<text x="16" y="232" class="caption">Past 26 weeks</text>
+<g transform="translate(289, 224)">
+<rect class="cell l0" x="0" y="0" width="8" height="8" rx="2" />
+<rect class="cell l1" x="11" y="0" width="8" height="8" rx="2" />
+<rect class="cell l2" x="22" y="0" width="8" height="8" rx="2" />
+<rect class="cell l3" x="33" y="0" width="8" height="8" rx="2" />
+<rect class="cell l4" x="44" y="0" width="8" height="8" rx="2" />
+</g>
+</svg>

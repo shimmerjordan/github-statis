@@ -1,0 +1,170 @@
+{
+  "contributions_this_year": 669,
+  "current_streak": 1,
+  "forks": 11,
+  "languages": {
+    "Batchfile": {
+      "bytes": 1028,
+      "color": "#C1F12E",
+      "percentage": 0.0016
+    },
+    "C": {
+      "bytes": 296915,
+      "color": "#555555",
+      "percentage": 0.4536
+    },
+    "C++": {
+      "bytes": 4393755,
+      "color": "#f34b7d",
+      "percentage": 6.7119
+    },
+    "CMake": {
+      "bytes": 9476,
+      "color": "#DA3434",
+      "percentage": 0.0145
+    },
+    "CSS": {
+      "bytes": 1158066,
+      "color": "#663399",
+      "percentage": 1.7691
+    },
+    "Cuda": {
+      "bytes": 185256,
+      "color": "#3A4E3A",
+      "percentage": 0.283
+    },
+    "Dart": {
+      "bytes": 6602230,
+      "color": "#00B4AB",
+      "percentage": 10.0856
+    },
+    "Dockerfile": {
+      "bytes": 43600,
+      "color": "#384d54",
+      "percentage": 0.0666
+    },
+    "HTML": {
+      "bytes": 9387853,
+      "color": "#e34c26",
+      "percentage": 14.341
+    },
+    "Handlebars": {
+      "bytes": 789,
+      "color": "#f7931e",
+      "percentage": 0.0012
+    },
+    "Java": {
+      "bytes": 2544647,
+      "color": "#b07219",
+      "percentage": 3.8872
+    },
+    "JavaScript": {
+      "bytes": 5637048,
+      "color": "#f1e05a",
+      "percentage": 8.6112
+    },
+    "Jupyter Notebook": {
+      "bytes": 28357078,
+      "color": "#DA5B0B",
+      "percentage": 43.3185
+    },
+    "Kotlin": {
+      "bytes": 109985,
+      "color": "#A97BFF",
+      "percentage": 0.168
+    },
+    "Makefile": {
+      "bytes": 2817,
+      "color": "#427819",
+      "percentage": 0.0043
+    },
+    "Objective-C": {
+      "bytes": 7487,
+      "color": "#438eff",
+      "percentage": 0.0114
+    },
+    "PowerShell": {
+      "bytes": 5973,
+      "color": "#012456",
+      "percentage": 0.0091
+    },
+    "Python": {
+      "bytes": 3930767,
+      "color": "#3572A5",
+      "percentage": 6.0047
+    },
+    "Rust": {
+      "bytes": 255576,
+      "color": "#dea584",
+      "percentage": 0.3904
+    },
+    "SCSS": {
+      "bytes": 124144,
+      "color": "#c6538c",
+      "percentage": 0.1896
+    },
+    "Shell": {
+      "bytes": 132116,
+      "color": "#89e051",
+      "percentage": 0.2018
+    },
+    "Swift": {
+      "bytes": 20545,
+      "color": "#F05138",
+      "percentage": 0.0314
+    },
+    "TypeScript": {
+      "bytes": 99512,
+      "color": "#3178c6",
+      "percentage": 0.152
+    },
+    "Vue": {
+      "bytes": 2155134,
+      "color": "#41b883",
+      "percentage": 3.2922
+    }
+  },
+  "lines_added": 4758014,
+  "lines_deleted": 2982554,
+  "longest_streak": 1183,
+  "name": "shimmerjordan",
+  "repositories": [
+    "shimmerjordan/3D-lane-detection",
+    "shimmerjordan/AbAdAnniversary2",
+    "shimmerjordan/All_in_one_index",
+    "shimmerjordan/DSML_project_bank_classifying",
+    "shimmerjordan/Essay-workspace",
+    "shimmerjordan/Lexian-Mall",
+    "shimmerjordan/NeusoftCloudHospital",
+    "shimmerjordan/ab_ad_wedd_card",
+    "shimmerjordan/cc-trans",
+    "shimmerjordan/curriculum-vitae",
+    "shimmerjordan/explore_travel",
+    "shimmerjordan/famledger",
+    "shimmerjordan/github-statis",
+    "shimmerjordan/health-check-automation",
+    "shimmerjordan/home_repo_git",
+    "shimmerjordan/hub-mirror",
+    "shimmerjordan/image-caption",
+    "shimmerjordan/loan-pred-customer-behavior",
+    "shimmerjordan/love_web",
+    "shimmerjordan/moving_photo_ar",
+    "shimmerjordan/n2n-dewatermark",
+    "shimmerjordan/nus-auto-health-checkin",
+    "shimmerjordan/obsidian-private-sync",
+    "shimmerjordan/photo_ar",
+    "shimmerjordan/pic_bed",
+    "shimmerjordan/pic_bed_private",
+    "shimmerjordan/poseref",
+    "shimmerjordan/self-host-fusion360-MCP",
+    "shimmerjordan/shimmerjordan.github.io",
+    "shimmerjordan/some_tutorial",
+    "shimmerjordan/sz-education",
+    "shimmerjordan/tourSpotList",
+    "shimmerjordan/waline-comments"
+  ],
+  "stargazers": 42,
+  "total_contributions": 3412,
+  "username": "shimmerjordan",
+  "views_last_two_weeks": 106
+}
