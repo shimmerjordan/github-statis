@@ -1,11 +1,95 @@
 #!/usr/bin/python3
 
 import asyncio
+import json
 import os
-from typing import Dict, List, Optional, Set, Tuple
+import re
+import time
+from datetime import date, timedelta
+from fnmatch import fnmatchcase
+from typing import Any, Dict, List, Optional, Set, Tuple
 
 import aiohttp
-import requests
+
+
+###############################################################################
+# Helper Functions
+###############################################################################
+
+def sanitize(message: Any) -> str:
+    """
+    Scrub repository names and credentials from an error message before it is
+    printed, so that private repositories are not leaked in public logs.
+    :param message: error or message to scrub
+    :return: message with sensitive details replaced
+    """
+    message = str(message)
+    message = re.sub(r"repos/[^/\s\"']+/(?:[^/\s\"'?]+)",
+                     "repos/[redacted]", message)
+    message = re.sub(r"(token|bearer)\s+\S+", r"\1 [redacted]", message,
+                     flags=re.IGNORECASE)
+    return message
+
+
+def matches_any(name: str, patterns: Optional[Set[str]]) -> bool:
+    """
+    Check if a name matches any of the given glob patterns. Matching is
+    case-insensitive, so a bare name matches only itself and a pattern such as
+    "user/*" matches every repository of that user.
+    :param name: repository or language name to test
+    :param patterns: glob patterns to test against
+    :return: whether the name matches any pattern
+    """
+    if not patterns:
+        return False
+    return any(fnmatchcase(name.lower(), p.lower()) for p in patterns)
+
+
+def compute_streaks(days: Dict[str, int], today: date) -> Tuple[int, int]:
+    """
+    Compute the current and longest contribution streaks from per-day counts
+    :param days: mapping of ISO date strings to contribution counts
+    :param today: date treated as "today" for the current streak
+    :return: (current streak, longest streak) in days
+    """
+    longest = run = 0
+    for day in sorted(days):
+        if days[day] > 0:
+            run += 1
+            longest = max(longest, run)
+        else:
+            run = 0
+
+    # The current streak counts consecutive days ending today or yesterday, so
+    # it does not reset at the start of each day. Future days in the calendar
+    # (the rest of the current week) are ignored.
+    run = 0
+    today_str = today.isoformat()
+    for day in sorted(days, reverse=True):
+        if day > today_str:
+            continue
+        elif days[day] > 0:
+            run += 1
+        elif day == today_str:
+            continue
+        else:
+            break
+    return run, longest
+
+
+def build_heatmap(days: Dict[str, int], weeks: int, today: date) -> List[List[int]]:
+    """
+    Build a contribution heatmap grid shaped like GitHub's contribution graph
+    :param days: mapping of ISO date strings to contribution counts
+    :param weeks: number of weeks (columns) to include, ending with this week
+    :param today: date treated as "today"
+    :return: rows indexed by weekday (Sunday first), oldest week in column zero
+    """
+    this_sunday = today - timedelta(days=(today.weekday() + 1) % 7)
+    start = this_sunday - timedelta(weeks=weeks - 1)
+    return [[days.get((start + timedelta(weeks=col, days=row)).isoformat(), 0)
+             for col in range(weeks)]
+            for row in range(7)]
 
 
 ###############################################################################
@@ -25,77 +109,126 @@ class Queries(object):
         self.session = session
         self.semaphore = asyncio.Semaphore(max_connections)
 
+    # Transient failures (network errors, rate limits, server errors) are
+    # retried with exponential backoff. A 202 means GitHub is still computing
+    # statistics, which is polled for longer.
+    MAX_TRANSIENT_ATTEMPTS = 6
+    MAX_POLLS = 40
+
+    async def _request(self, method: str, url: str, headers: Dict[str, str],
+                       params: Optional[Dict[str, str]] = None,
+                       json_body: Optional[Dict] = None) -> Tuple[int, Any]:
+        """
+        Make a request to the GitHub API, retrying transient failures with
+        exponential backoff. Responses caused by credentials or permissions
+        are returned to the caller unchanged.
+        :param method: HTTP method
+        :param url: full URL to request
+        :param headers: request headers, including authentication
+        :param params: query parameters
+        :param json_body: JSON body for POST requests
+        :return: (HTTP status, decoded JSON body, or an empty dict)
+        """
+        transient_left = self.MAX_TRANSIENT_ATTEMPTS
+        polls_left = self.MAX_POLLS
+        delay = 2
+        status, body = 0, ""
+        while True:
+            try:
+                async with self.semaphore:
+                    async with self.session.request(method, url,
+                                                    headers=headers,
+                                                    params=params,
+                                                    json=json_body) as r:
+                        status = r.status
+                        body = await r.text()
+                        rate_limited = (r.status == 429 or (
+                            r.status == 403 and
+                            r.headers.get("X-RateLimit-Remaining") == "0"))
+                        reset = r.headers.get("X-RateLimit-Reset")
+                        retry_after = r.headers.get("Retry-After")
+            except (aiohttp.ClientError, asyncio.TimeoutError) as e:
+                if transient_left == 1:
+                    raise RuntimeError("Network error while calling the "
+                                       f"GitHub API: {sanitize(e)}") from None
+                transient_left -= 1
+                wait = delay
+                delay = min(delay * 2, 60)
+            else:
+                if status == 202:
+                    if polls_left == 0:
+                        print("Warning: GitHub did not finish computing "
+                              "statistics in time; some data may be missing.")
+                        break
+                    polls_left -= 1
+                    wait = 3
+                elif rate_limited or status >= 500:
+                    if transient_left == 1:
+                        print(f"Warning: giving up on a GitHub API request "
+                              f"after {self.MAX_TRANSIENT_ATTEMPTS} attempts "
+                              f"(HTTP {status}).")
+                        break
+                    transient_left -= 1
+                    # Wait until the rate limit resets, but never longer than
+                    # ten minutes so the job cannot hang indefinitely.
+                    wait = min(max(1.0, float(reset) - time.time() + 1)
+                               if reset else float(retry_after)
+                               if retry_after else delay, 600)
+                    delay = min(delay * 2, 60)
+                else:
+                    break
+            await asyncio.sleep(wait)
+
+        try:
+            data = json.loads(body) if body else {}
+        except ValueError:
+            data = {}
+        return status, data
+
     async def query(self, generated_query: str) -> Dict:
         """
         Make a request to the GraphQL API using the authentication token from
-        the environment
+        the environment. Fails loudly on API errors (e.g., an invalid token),
+        so that problems are visible in the workflow logs instead of silently
+        producing empty statistics.
         :param generated_query: string query to be sent to the API
         :return: decoded GraphQL JSON output
         """
         headers = {
             "Authorization": f"Bearer {self.access_token}",
         }
-        try:
-            async with self.semaphore:
-                r = await self.session.post("https://api.github.com/graphql",
-                                            headers=headers,
-                                            json={"query": generated_query})
-            return await r.json()
-        except:
-            print("aiohttp failed for GraphQL query")
-            # Fall back on non-async requests
-            async with self.semaphore:
-                r = requests.post("https://api.github.com/graphql",
-                                  headers=headers,
-                                  json={"query": generated_query})
-                return r.json()
+        status, data = await self._request("POST",
+                                           "https://api.github.com/graphql",
+                                           headers,
+                                           json_body={"query": generated_query})
+        if status != 200 or not isinstance(data, dict):
+            raise RuntimeError(f"GitHub GraphQL API returned HTTP {status}")
+        errors = data.get("errors")
+        if errors:
+            messages = "; ".join(str(e.get("message", "")) for e in errors
+                               if isinstance(e, dict))
+            raise RuntimeError(
+                f"GitHub GraphQL query failed: {sanitize(messages)}")
+        return data
 
-    async def query_rest(self, path: str, params: Optional[Dict] = None) -> Dict:
+    async def query_rest(self, path: str,
+                         params: Optional[Dict] = None) -> Any:
         """
-        Make a request to the REST API
+        Make a request to the REST API. Responses other than 200 (e.g., no
+        permission to read traffic data for a repository) yield an empty
+        result rather than an error, so a single inaccessible repository does
+        not prevent the remaining statistics from being generated.
         :param path: API path to query
         :param params: Query parameters to be passed to the API
-        :return: deserialized REST JSON output
+        :return: deserialized REST JSON output, or an empty dict
         """
-
-        for _ in range(60):
-            headers = {
-                "Authorization": f"token {self.access_token}",
-            }
-            if params is None:
-                params = dict()
-            if path.startswith("/"):
-                path = path[1:]
-            try:
-                async with self.semaphore:
-                    r = await self.session.get(f"https://api.github.com/{path}",
-                                               headers=headers,
-                                               params=tuple(params.items()))
-                if r.status == 202:
-                    # print(f"{path} returned 202. Retrying...")
-                    print(f"A path returned 202. Retrying...")
-                    await asyncio.sleep(2)
-                    continue
-
-                result = await r.json()
-                if result is not None:
-                    return result
-            except:
-                print("aiohttp failed for rest query")
-                # Fall back on non-async requests
-                async with self.semaphore:
-                    r = requests.get(f"https://api.github.com/{path}",
-                                     headers=headers,
-                                     params=tuple(params.items()))
-                    if r.status_code == 202:
-                        print(f"A path returned 202. Retrying...")
-                        await asyncio.sleep(2)
-                        continue
-                    elif r.status_code == 200:
-                        return r.json()
-        # print(f"There were too many 202s. Data for {path} will be incomplete.")
-        print("There were too many 202s. Data for this repository will be incomplete.")
-        return dict()
+        headers = {
+            "Authorization": f"Bearer {self.access_token}",
+        }
+        status, data = await self._request(
+            "GET", f"https://api.github.com/{path.lstrip('/')}",
+            headers, params=params)
+        return data if status == 200 else {}
 
     @staticmethod
     def repos_overview(contrib_cursor: Optional[str] = None,
@@ -205,6 +338,12 @@ query {
     ) {{
       contributionCalendar {{
         totalContributions
+        weeks {{
+          contributionDays {{
+            date
+            contributionCount
+          }}
+        }}
       }}
     }}
 """
@@ -248,6 +387,8 @@ class Stats(object):
         self._repos = None
         self._lines_changed = None
         self._views = None
+        self._days = None
+        self._streaks = None
 
     async def to_str(self) -> str:
         """
@@ -258,10 +399,14 @@ class Stats(object):
             [f"{k}: {v:0.4f}%" for k, v in languages.items()]
         )
         lines_changed = await self.lines_changed
+        current_streak, longest_streak = await self.streaks
         return f"""Name: {await self.name}
 Stargazers: {await self.stargazers:,}
 Forks: {await self.forks:,}
 All-time contributions: {await self.total_contributions:,}
+Contributions this year: {await self.contributions_this_year:,}
+Current streak: {current_streak:,} days
+Longest streak: {longest_streak:,} days
 Repositories with contributions: {len(await self.repos)}
 Lines of code added: {lines_changed[0]:,}
 Lines of code deleted: {lines_changed[1]:,}
@@ -269,6 +414,36 @@ Lines of code changed: {lines_changed[0] + lines_changed[1]:,}
 Project page views: {await self.views:,}
 Languages:
   - {formatted_languages}"""
+
+    async def to_dict(self) -> Dict:
+        """
+        :return: all statistics as a JSON-serializable dictionary, suitable for
+                 further analysis with tools such as jq
+        """
+        lines_changed = await self.lines_changed
+        current_streak, longest_streak = await self.streaks
+        return {
+            "username": self.username,
+            "name": await self.name,
+            "stargazers": await self.stargazers,
+            "forks": await self.forks,
+            "repositories": sorted(await self.repos),
+            "total_contributions": await self.total_contributions,
+            "contributions_this_year": await self.contributions_this_year,
+            "current_streak": current_streak,
+            "longest_streak": longest_streak,
+            "lines_added": lines_changed[0],
+            "lines_deleted": lines_changed[1],
+            "views_last_two_weeks": await self.views,
+            "languages": {
+                k: {"percentage": round(v.get("prop", 0), 4),
+                    "bytes": v.get("size", 0),
+                    "color": v.get("color")}
+                for (k, v) in sorted((await self.languages).items(),
+                                     key=lambda t: t[1].get("size", 0),
+                                     reverse=True)
+            },
+        }
 
     async def get_stats(self) -> None:
         """
@@ -313,7 +488,7 @@ Languages:
 
             for repo in repos:
                 name = repo.get("nameWithOwner")
-                if name in self._repos or name in self._exclude_repos:
+                if name in self._repos or matches_any(name, self._exclude_repos):
                     continue
                 self._repos.add(name)
                 self._stargazers += repo.get("stargazers").get("totalCount", 0)
@@ -322,7 +497,8 @@ Languages:
                 for lang in repo.get("languages", {}).get("edges", []):
                     name = lang.get("node", {}).get("name", "Other")
                     languages = await self.languages
-                    if name in self._exclude_langs: continue
+                    if matches_any(name, self._exclude_langs):
+                        continue
                     if name in languages:
                         languages[name]["size"] += lang.get("size", 0)
                         languages[name]["occurrences"] += 1
@@ -416,28 +592,70 @@ Languages:
         assert(self._repos is not None)
         return self._repos
 
-    @property
-    async def total_contributions(self) -> int:
+    async def _load_calendar(self) -> None:
         """
-        :return: count of user's total contributions as defined by GitHub
+        Fetch the contribution calendar for every year in which the user has
+        contributed, and cache the per-day contribution counts. The calendar is
+        shared by the total contribution count, the streaks, and the heatmap.
         """
-        if self._total_contributions is not None:
-            return self._total_contributions
-
-        self._total_contributions = 0
+        if self._days is not None:
+            return
+        self._days = dict()
         years = (await self.queries.query(Queries.contrib_years())) \
             .get("data", {}) \
             .get("viewer", {}) \
             .get("contributionsCollection", {}) \
             .get("contributionYears", [])
+        if not years:
+            return
         by_year = (await self.queries.query(Queries.all_contribs(years))) \
             .get("data", {}) \
-            .get("viewer", {}).values()
-        for year in by_year:
-            self._total_contributions += year \
-                .get("contributionCalendar", {}) \
-                .get("totalContributions", 0)
+            .get("viewer", {})
+        for year in by_year.values():
+            for week in year \
+                    .get("contributionCalendar", {}) \
+                    .get("weeks", []):
+                for day in week.get("contributionDays", []):
+                    self._days[day.get("date")] = day.get("contributionCount", 0)
+
+    @property
+    async def total_contributions(self) -> int:
+        """
+        :return: count of user's total contributions as defined by GitHub
+        """
+        if self._total_contributions is None:
+            await self._load_calendar()
+            self._total_contributions = sum(self._days.values())
         return self._total_contributions
+
+    @property
+    async def contributions_this_year(self) -> int:
+        """
+        :return: count of user's contributions in the current calendar year
+        """
+        await self._load_calendar()
+        year = str(date.today().year)
+        return sum(count for day, count in self._days.items()
+                   if day.startswith(year))
+
+    @property
+    async def streaks(self) -> Tuple[int, int]:
+        """
+        :return: (current streak, longest streak) in days
+        """
+        if self._streaks is None:
+            await self._load_calendar()
+            self._streaks = compute_streaks(self._days, date.today())
+        return self._streaks
+
+    async def heatmap(self, weeks: int = 26) -> List[List[int]]:
+        """
+        :param weeks: number of weeks (columns) to include, ending with this week
+        :return: contribution counts shaped like GitHub's contribution graph,
+                 with one row per weekday (Sunday first) and one column per week
+        """
+        await self._load_calendar()
+        return build_heatmap(self._days, weeks, date.today())
 
     @property
     async def lines_changed(self) -> Tuple[int, int]:
@@ -495,7 +713,8 @@ async def main() -> None:
     """
     access_token = os.getenv("ACCESS_TOKEN")
     user = os.getenv("GITHUB_ACTOR")
-    async with aiohttp.ClientSession() as session:
+    timeout = aiohttp.ClientTimeout(total=120)
+    async with aiohttp.ClientSession(timeout=timeout) as session:
         s = Stats(user, access_token, session)
         print(await s.to_str())
 
