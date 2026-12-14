@@ -63,8 +63,9 @@ jobs:
       run: |
         git config user.name "github-actions[bot]"
         git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-        git pull --rebase
         git add generated
         # "echo" returns true so the build succeeds, even if no changed files
         git commit -m 'Update generated files' || echo "No changes to commit"
+        # Rebase only after committing: git refuses to rebase onto a dirty tree
+        git pull --rebase
         git push
