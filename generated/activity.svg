@@ -86,7 +86,7 @@ svg {
 <text x="16" y="78" class="value">3,413</text>
 
 <text x="184" y="56" class="label">CURRENT STREAK</text>
-<text x="184" y="78" class="value">1 day</text>
+<text x="184" y="78" class="value">0 days</text>
 
 <text x="16" y="104" class="label">LONGEST STREAK</text>
 <text x="16" y="126" class="value">1,183 days</text>
