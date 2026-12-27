@@ -1,52 +1,52 @@
 {
-  "contributions_this_year": 696,
-  "current_streak": 2,
+  "contributions_this_year": 716,
+  "current_streak": 3,
   "forks": 11,
   "languages": {
     "Batchfile": {
       "bytes": 1028,
       "color": "#C1F12E",
-      "percentage": 0.0015
+      "percentage": 0.0014
     },
     "C": {
       "bytes": 296915,
       "color": "#555555",
-      "percentage": 0.4267
+      "percentage": 0.4179
     },
     "C++": {
       "bytes": 4385628,
       "color": "#f34b7d",
-      "percentage": 6.3023
+      "percentage": 6.1721
     },
     "CMake": {
       "bytes": 9459,
       "color": "#DA3434",
-      "percentage": 0.0136
+      "percentage": 0.0133
     },
     "CSS": {
-      "bytes": 1193883,
+      "bytes": 1229765,
       "color": "#663399",
-      "percentage": 1.7157
+      "percentage": 1.7307
     },
     "Cuda": {
       "bytes": 185256,
       "color": "#3A4E3A",
-      "percentage": 0.2662
+      "percentage": 0.2607
     },
     "Dart": {
-      "bytes": 8404900,
+      "bytes": 8414260,
       "color": "#00B4AB",
-      "percentage": 12.0782
+      "percentage": 11.8419
     },
     "Dockerfile": {
       "bytes": 48626,
       "color": "#384d54",
-      "percentage": 0.0699
+      "percentage": 0.0684
     },
     "HTML": {
-      "bytes": 9406029,
+      "bytes": 9418631,
       "color": "#e34c26",
-      "percentage": 13.5169
+      "percentage": 13.2554
     },
     "Handlebars": {
       "bytes": 789,
@@ -54,24 +54,24 @@
       "percentage": 0.0011
     },
     "Java": {
-      "bytes": 2544647,
+      "bytes": 3595535,
       "color": "#b07219",
-      "percentage": 3.6568
+      "percentage": 5.0602
     },
     "JavaScript": {
-      "bytes": 6778688,
+      "bytes": 7028154,
       "color": "#f1e05a",
-      "percentage": 9.7413
+      "percentage": 9.8911
     },
     "Jupyter Notebook": {
       "bytes": 28357078,
       "color": "#DA5B0B",
-      "percentage": 40.7503
+      "percentage": 39.9085
     },
     "Kotlin": {
       "bytes": 162726,
       "color": "#A97BFF",
-      "percentage": 0.2338
+      "percentage": 0.229
     },
     "Makefile": {
       "bytes": 2817,
@@ -81,51 +81,51 @@
     "Objective-C": {
       "bytes": 7487,
       "color": "#438eff",
-      "percentage": 0.0108
+      "percentage": 0.0105
     },
     "PowerShell": {
       "bytes": 5973,
       "color": "#012456",
-      "percentage": 0.0086
+      "percentage": 0.0084
     },
     "Python": {
-      "bytes": 4936720,
+      "bytes": 4990706,
       "color": "#3572A5",
-      "percentage": 7.0943
+      "percentage": 7.0237
     },
     "Rust": {
-      "bytes": 321713,
+      "bytes": 344538,
       "color": "#dea584",
-      "percentage": 0.4623
+      "percentage": 0.4849
     },
     "SCSS": {
       "bytes": 124144,
       "color": "#c6538c",
-      "percentage": 0.1784
+      "percentage": 0.1747
     },
     "Shell": {
-      "bytes": 149708,
+      "bytes": 173658,
       "color": "#89e051",
-      "percentage": 0.2151
+      "percentage": 0.2444
     },
     "Swift": {
       "bytes": 20545,
       "color": "#F05138",
-      "percentage": 0.0295
+      "percentage": 0.0289
     },
     "TypeScript": {
       "bytes": 99512,
       "color": "#3178c6",
-      "percentage": 0.143
+      "percentage": 0.14
     },
     "Vue": {
-      "bytes": 2143085,
+      "bytes": 2151923,
       "color": "#41b883",
-      "percentage": 3.0797
+      "percentage": 3.0285
     }
   },
-  "lines_added": 4930108,
-  "lines_deleted": 3049863,
+  "lines_added": 4975775,
+  "lines_deleted": 3062566,
   "longest_streak": 1183,
   "name": "shimmerjordan",
   "repositories": [
@@ -137,6 +137,7 @@
     "shimmerjordan/Lexian-Mall",
     "shimmerjordan/NeusoftCloudHospital",
     "shimmerjordan/ab_ad_wedd_card",
+    "shimmerjordan/car-megaphone",
     "shimmerjordan/cc-trans",
     "shimmerjordan/curriculum-vitae",
     "shimmerjordan/explore_travel",
@@ -148,7 +149,6 @@
     "shimmerjordan/hub-mirror",
     "shimmerjordan/image-caption",
     "shimmerjordan/loan-pred-customer-behavior",
-    "shimmerjordan/love_web",
     "shimmerjordan/n2n-dewatermark",
     "shimmerjordan/nus-auto-health-checkin",
     "shimmerjordan/obsidian-private-sync",
@@ -164,7 +164,7 @@
     "shimmerjordan/waline-comments"
   ],
   "stargazers": 42,
-  "total_contributions": 3439,
+  "total_contributions": 3459,
   "username": "shimmerjordan",
-  "views_last_two_weeks": 67
+  "views_last_two_weeks": 98
 }
