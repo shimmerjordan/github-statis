@@ -1,6 +1,6 @@
 {
-  "contributions_this_year": 716,
-  "current_streak": 3,
+  "contributions_this_year": 738,
+  "current_streak": 4,
   "forks": 11,
   "languages": {
     "Batchfile": {
@@ -11,42 +11,42 @@
     "C": {
       "bytes": 296915,
       "color": "#555555",
-      "percentage": 0.4179
+      "percentage": 0.4123
     },
     "C++": {
       "bytes": 4385628,
       "color": "#f34b7d",
-      "percentage": 6.1721
+      "percentage": 6.0894
     },
     "CMake": {
       "bytes": 9459,
       "color": "#DA3434",
-      "percentage": 0.0133
+      "percentage": 0.0131
     },
     "CSS": {
-      "bytes": 1229765,
+      "bytes": 1243999,
       "color": "#663399",
-      "percentage": 1.7307
+      "percentage": 1.7273
     },
     "Cuda": {
       "bytes": 185256,
       "color": "#3A4E3A",
-      "percentage": 0.2607
+      "percentage": 0.2572
     },
     "Dart": {
-      "bytes": 8414260,
+      "bytes": 8583665,
       "color": "#00B4AB",
-      "percentage": 11.8419
+      "percentage": 11.9183
     },
     "Dockerfile": {
-      "bytes": 48626,
+      "bytes": 49036,
       "color": "#384d54",
-      "percentage": 0.0684
+      "percentage": 0.0681
     },
     "HTML": {
-      "bytes": 9418631,
+      "bytes": 9420438,
       "color": "#e34c26",
-      "percentage": 13.2554
+      "percentage": 13.0801
     },
     "Handlebars": {
       "bytes": 789,
@@ -54,78 +54,78 @@
       "percentage": 0.0011
     },
     "Java": {
-      "bytes": 3595535,
+      "bytes": 4056095,
       "color": "#b07219",
-      "percentage": 5.0602
+      "percentage": 5.6318
     },
     "JavaScript": {
-      "bytes": 7028154,
+      "bytes": 7317524,
       "color": "#f1e05a",
-      "percentage": 9.8911
+      "percentage": 10.1603
     },
     "Jupyter Notebook": {
       "bytes": 28357078,
       "color": "#DA5B0B",
-      "percentage": 39.9085
+      "percentage": 39.3733
     },
     "Kotlin": {
-      "bytes": 162726,
+      "bytes": 170208,
       "color": "#A97BFF",
-      "percentage": 0.229
+      "percentage": 0.2363
     },
     "Makefile": {
       "bytes": 2817,
       "color": "#427819",
-      "percentage": 0.004
+      "percentage": 0.0039
     },
     "Objective-C": {
       "bytes": 7487,
       "color": "#438eff",
-      "percentage": 0.0105
+      "percentage": 0.0104
     },
     "PowerShell": {
       "bytes": 5973,
       "color": "#012456",
-      "percentage": 0.0084
+      "percentage": 0.0083
     },
     "Python": {
-      "bytes": 4990706,
+      "bytes": 4995715,
       "color": "#3572A5",
-      "percentage": 7.0237
+      "percentage": 6.9365
     },
     "Rust": {
-      "bytes": 344538,
+      "bytes": 349917,
       "color": "#dea584",
-      "percentage": 0.4849
+      "percentage": 0.4859
     },
     "SCSS": {
       "bytes": 124144,
       "color": "#c6538c",
-      "percentage": 0.1747
+      "percentage": 0.1724
     },
     "Shell": {
-      "bytes": 173658,
+      "bytes": 180471,
       "color": "#89e051",
-      "percentage": 0.2444
+      "percentage": 0.2506
     },
     "Swift": {
       "bytes": 20545,
       "color": "#F05138",
-      "percentage": 0.0289
+      "percentage": 0.0285
     },
     "TypeScript": {
       "bytes": 99512,
       "color": "#3178c6",
-      "percentage": 0.14
+      "percentage": 0.1382
     },
     "Vue": {
-      "bytes": 2151923,
+      "bytes": 2157314,
       "color": "#41b883",
-      "percentage": 3.0285
+      "percentage": 2.9954
     }
   },
-  "lines_added": 4975775,
-  "lines_deleted": 3062566,
+  "lines_added": 4997403,
+  "lines_deleted": 3066565,
   "longest_streak": 1183,
   "name": "shimmerjordan",
   "repositories": [
@@ -163,8 +163,8 @@
     "shimmerjordan/tourSpotList",
     "shimmerjordan/waline-comments"
   ],
-  "stargazers": 42,
-  "total_contributions": 3459,
+  "stargazers": 43,
+  "total_contributions": 3481,
   "username": "shimmerjordan",
-  "views_last_two_weeks": 98
+  "views_last_two_weeks": 138
 }
