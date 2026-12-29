@@ -1,52 +1,52 @@
 {
-  "contributions_this_year": 738,
-  "current_streak": 4,
+  "contributions_this_year": 756,
+  "current_streak": 5,
   "forks": 11,
   "languages": {
     "Batchfile": {
-      "bytes": 1028,
+      "bytes": 4670,
       "color": "#C1F12E",
-      "percentage": 0.0014
+      "percentage": 0.0063
     },
     "C": {
       "bytes": 296915,
       "color": "#555555",
-      "percentage": 0.4123
+      "percentage": 0.403
     },
     "C++": {
       "bytes": 4385628,
       "color": "#f34b7d",
-      "percentage": 6.0894
+      "percentage": 5.9532
     },
     "CMake": {
       "bytes": 9459,
       "color": "#DA3434",
-      "percentage": 0.0131
+      "percentage": 0.0128
     },
     "CSS": {
-      "bytes": 1243999,
+      "bytes": 1257818,
       "color": "#663399",
-      "percentage": 1.7273
+      "percentage": 1.7074
     },
     "Cuda": {
       "bytes": 185256,
       "color": "#3A4E3A",
-      "percentage": 0.2572
+      "percentage": 0.2515
     },
     "Dart": {
-      "bytes": 8583665,
+      "bytes": 8861720,
       "color": "#00B4AB",
-      "percentage": 11.9183
+      "percentage": 12.0291
     },
     "Dockerfile": {
       "bytes": 49036,
       "color": "#384d54",
-      "percentage": 0.0681
+      "percentage": 0.0666
     },
     "HTML": {
-      "bytes": 9420438,
+      "bytes": 9420994,
       "color": "#e34c26",
-      "percentage": 13.0801
+      "percentage": 12.7883
     },
     "Handlebars": {
       "bytes": 789,
@@ -54,78 +54,78 @@
       "percentage": 0.0011
     },
     "Java": {
-      "bytes": 4056095,
+      "bytes": 5146862,
       "color": "#b07219",
-      "percentage": 5.6318
+      "percentage": 6.9865
     },
     "JavaScript": {
-      "bytes": 7317524,
+      "bytes": 7430955,
       "color": "#f1e05a",
-      "percentage": 10.1603
+      "percentage": 10.087
     },
     "Jupyter Notebook": {
       "bytes": 28357078,
       "color": "#DA5B0B",
-      "percentage": 39.3733
+      "percentage": 38.4926
     },
     "Kotlin": {
-      "bytes": 170208,
+      "bytes": 179435,
       "color": "#A97BFF",
-      "percentage": 0.2363
+      "percentage": 0.2436
     },
     "Makefile": {
       "bytes": 2817,
       "color": "#427819",
-      "percentage": 0.0039
+      "percentage": 0.0038
     },
     "Objective-C": {
       "bytes": 7487,
       "color": "#438eff",
-      "percentage": 0.0104
+      "percentage": 0.0102
     },
     "PowerShell": {
       "bytes": 5973,
       "color": "#012456",
-      "percentage": 0.0083
+      "percentage": 0.0081
     },
     "Python": {
-      "bytes": 4995715,
+      "bytes": 5115824,
       "color": "#3572A5",
-      "percentage": 6.9365
+      "percentage": 6.9443
     },
     "Rust": {
       "bytes": 349917,
       "color": "#dea584",
-      "percentage": 0.4859
+      "percentage": 0.475
     },
     "SCSS": {
       "bytes": 124144,
       "color": "#c6538c",
-      "percentage": 0.1724
+      "percentage": 0.1685
     },
     "Shell": {
-      "bytes": 180471,
+      "bytes": 198792,
       "color": "#89e051",
-      "percentage": 0.2506
+      "percentage": 0.2698
     },
     "Swift": {
       "bytes": 20545,
       "color": "#F05138",
-      "percentage": 0.0285
+      "percentage": 0.0279
     },
     "TypeScript": {
       "bytes": 99512,
       "color": "#3178c6",
-      "percentage": 0.1382
+      "percentage": 0.1351
     },
     "Vue": {
       "bytes": 2157314,
       "color": "#41b883",
-      "percentage": 2.9954
+      "percentage": 2.9284
     }
   },
-  "lines_added": 4997403,
-  "lines_deleted": 3066565,
+  "lines_added": 5039868,
+  "lines_deleted": 3072594,
   "longest_streak": 1183,
   "name": "shimmerjordan",
   "repositories": [
@@ -160,11 +160,12 @@
     "shimmerjordan/shimmerjordan.github.io",
     "shimmerjordan/some_tutorial",
     "shimmerjordan/sz-education",
+    "shimmerjordan/tank400_simworld",
     "shimmerjordan/tourSpotList",
     "shimmerjordan/waline-comments"
   ],
   "stargazers": 43,
-  "total_contributions": 3481,
+  "total_contributions": 3499,
   "username": "shimmerjordan",
-  "views_last_two_weeks": 138
+  "views_last_two_weeks": 163
 }
