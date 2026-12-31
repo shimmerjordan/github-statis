@@ -1,22 +1,22 @@
 {
-  "contributions_this_year": 807,
-  "current_streak": 6,
-  "forks": 12,
+  "contributions_this_year": 826,
+  "current_streak": 7,
+  "forks": 13,
   "languages": {
     "Batchfile": {
       "bytes": 4670,
       "color": "#C1F12E",
-      "percentage": 0.0062
+      "percentage": 0.0061
     },
     "C": {
       "bytes": 296915,
       "color": "#555555",
-      "percentage": 0.3937
+      "percentage": 0.3909
     },
     "C++": {
       "bytes": 4385628,
       "color": "#f34b7d",
-      "percentage": 5.815
+      "percentage": 5.7731
     },
     "CMake": {
       "bytes": 9459,
@@ -24,29 +24,29 @@
       "percentage": 0.0125
     },
     "CSS": {
-      "bytes": 1281028,
+      "bytes": 1289619,
       "color": "#663399",
-      "percentage": 1.6985
+      "percentage": 1.6976
     },
     "Cuda": {
       "bytes": 185256,
       "color": "#3A4E3A",
-      "percentage": 0.2456
+      "percentage": 0.2439
     },
     "Dart": {
-      "bytes": 8861720,
+      "bytes": 8865996,
       "color": "#00B4AB",
-      "percentage": 11.7499
+      "percentage": 11.6709
     },
     "Dockerfile": {
       "bytes": 49036,
       "color": "#384d54",
-      "percentage": 0.065
+      "percentage": 0.0645
     },
     "HTML": {
-      "bytes": 9441909,
+      "bytes": 9443702,
       "color": "#e34c26",
-      "percentage": 12.5192
+      "percentage": 12.4314
     },
     "Handlebars": {
       "bytes": 789,
@@ -54,24 +54,24 @@
       "percentage": 0.001
     },
     "Java": {
-      "bytes": 6001737,
+      "bytes": 6400882,
       "color": "#b07219",
-      "percentage": 7.9578
+      "percentage": 8.4259
     },
     "JavaScript": {
-      "bytes": 8076912,
+      "bytes": 8189537,
       "color": "#f1e05a",
-      "percentage": 10.7093
+      "percentage": 10.7805
     },
     "Jupyter Notebook": {
       "bytes": 28357078,
       "color": "#DA5B0B",
-      "percentage": 37.5991
+      "percentage": 37.3284
     },
     "Kotlin": {
       "bytes": 179435,
       "color": "#A97BFF",
-      "percentage": 0.2379
+      "percentage": 0.2362
     },
     "Makefile": {
       "bytes": 2817,
@@ -89,43 +89,43 @@
       "percentage": 0.0079
     },
     "Python": {
-      "bytes": 5318138,
+      "bytes": 5332394,
       "color": "#3572A5",
-      "percentage": 7.0514
+      "percentage": 7.0194
     },
     "Rust": {
       "bytes": 349917,
       "color": "#dea584",
-      "percentage": 0.464
+      "percentage": 0.4606
     },
     "SCSS": {
       "bytes": 124144,
       "color": "#c6538c",
-      "percentage": 0.1646
+      "percentage": 0.1634
     },
     "Shell": {
-      "bytes": 202231,
+      "bytes": 208322,
       "color": "#89e051",
-      "percentage": 0.2681
+      "percentage": 0.2742
     },
     "Swift": {
       "bytes": 20545,
       "color": "#F05138",
-      "percentage": 0.0272
+      "percentage": 0.027
     },
     "TypeScript": {
       "bytes": 99512,
       "color": "#3178c6",
-      "percentage": 0.1319
+      "percentage": 0.131
     },
     "Vue": {
       "bytes": 2157314,
       "color": "#41b883",
-      "percentage": 2.8604
+      "percentage": 2.8398
     }
   },
-  "lines_added": 5073063,
-  "lines_deleted": 3075649,
+  "lines_added": 5087254,
+  "lines_deleted": 3077940,
   "longest_streak": 1183,
   "name": "shimmerjordan",
   "repositories": [
@@ -134,6 +134,7 @@
     "shimmerjordan/All_in_one_index",
     "shimmerjordan/DSML_project_bank_classifying",
     "shimmerjordan/Essay-workspace",
+    "shimmerjordan/GWM_simworld",
     "shimmerjordan/Lexian-Mall",
     "shimmerjordan/NeusoftCloudHospital",
     "shimmerjordan/ab_ad_wedd_card",
@@ -160,12 +161,11 @@
     "shimmerjordan/shimmerjordan.github.io",
     "shimmerjordan/some_tutorial",
     "shimmerjordan/sz-education",
-    "shimmerjordan/tank400_simworld",
     "shimmerjordan/tourSpotList",
     "shimmerjordan/waline-comments"
   ],
-  "stargazers": 43,
-  "total_contributions": 3554,
+  "stargazers": 46,
+  "total_contributions": 3573,
   "username": "shimmerjordan",
-  "views_last_two_weeks": 316
+  "views_last_two_weeks": 438
 }
